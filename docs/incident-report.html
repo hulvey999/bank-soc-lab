@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank SOC Lab — Incident Report INC-2026-0042 (2 Pages)</title>
+  <style>
+    @page { size: A4 portrait; margin: 14mm 15mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #e2e8f0;
+      padding: 20px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-width: 100%;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      padding: 15mm 16mm;
+      border-top: 6px solid #0f2942;
+      box-shadow: 0 2px 12px rgba(15, 41, 66, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .eyebrow { font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.4px; color: #0f2942; font-weight: 700; }
+    h1 { font-size: 19px; color: #0f2942; margin-top: 2px; }
+    h2 {
+      font-size: 12.5px;
+      color: #0f2942;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-left: 4px solid #0f2942;
+      padding-left: 8px;
+      margin: 14px 0 8px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .banner {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      font-size: 10px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+    .meta-grid td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 9px;
+      font-size: 10.5px;
+    }
+    .meta-label { background: #f1f5f9; font-weight: 700; color: #0f2942; width: 20%; }
+    table.data { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; }
+    table.data th {
+      background: #0f2942;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+    table.data td { border-bottom: 1px solid #e2e8f0; padding: 6.5px 8px; vertical-align: top; font-size: 10.5px; }
+    table.data tr:nth-child(even) td { background: #f8fafc; }
+    p { margin-bottom: 7px; }
+    ul, ol { margin-left: 18px; margin-bottom: 8px; }
+    li { margin-bottom: 4px; }
+    .code { font-family: "SFMono-Regular", Consolas, monospace; font-weight: 600; color: #0f2942; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+    .kpi { background: #f8fafc; border-top: 3px solid #0f2942; padding: 8px 10px; }
+    .kpi .num { font-size: 16px; font-weight: 700; color: #0f2942; }
+    .kpi .lbl { font-size: 9.5px; color: #64748b; text-transform: uppercase; }
+    footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { box-shadow: none; margin: 0; width: auto; min-height: 268mm; padding: 0; border-top: 5px solid #0f2942; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <section class="page">
+    <div>
+      <header>
+        <div>
+          <div class="eyebrow">Bank SOC Lab · Security Operations Centre</div>
+          <h1>Security Incident Report</h1>
+        </div>
+        <div style="text-align:right">
+          <div class="badge">Severity: High (Lvl 10)</div>
+          <div style="font-size:10px; color:#475569; margin-top:4px;"><strong>INC-2026-0042</strong> · 2026-12-28</div>
+        </div>
+      </header>
+
+      <div class="banner">
+        <strong>Notice:</strong> Mock incident report prepared from a controlled, isolated lab simulation for SOC portfolio demonstration.
+      </div>
+
+      <table class="meta-grid">
+        <tr>
+          <td class="meta-label">Incident Title</td>
+          <td colspan="3">Unauthorized SSH Brute Force Attempt Against Linux Web Host</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Status</td>
+          <td><span class="badge badge-ok">Closed — Contained</span></td>
+          <td class="meta-label">MITRE ATT&amp;CK</td>
+          <td>Credential Access (<span class="code">T1110</span>), Discovery (<span class="code">T1046</span>)</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Prepared By</td>
+          <td>SOC Analyst (Bank SOC Lab)</td>
+          <td class="meta-label">Primary Alert</td>
+          <td>Wazuh Rule <span class="code">100102</span></td>
+        </tr>
+      </table>
+
+      <h2>1. Executive Summary</h2>
+      <p>
+        During routine SIEM monitoring, Wazuh detected repeated failed SSH login attempts targeting
+        <span class="code">linux-web-01</span> (<span class="code">192.168.56.20</span>) from
+        <span class="code">kali-sim-01</span> (<span class="code">192.168.56.50</span>). Custom rule
+        <span class="code">100102</span> fired within 60 seconds of burst onset. Analyst triage confirmed zero
+        successful unauthorized logins, no privilege escalation alerts, and complete containment via firewall block.
+        No business services or customer data were impacted.
+      </p>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="num">&lt; 1 min</div><div class="lbl">Time to Detect</div></div>
+        <div class="kpi"><div class="num">~ 11 min</div><div class="lbl">Time to Contain</div></div>
+        <div class="kpi"><div class="num">Zero</div><div class="lbl">Compromised Accounts</div></div>
+      </div>
+
+      <h2>2. Affected Systems</h2>
+      <table class="data">
+        <thead>
+          <tr><th>Hostname</th><th>IP Address</th><th>Role</th><th>Observed Impact</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="code">linux-web-01</td>
+            <td class="code">192.168.56.20</td>
+            <td>Linux Web &amp; SSH Endpoint</td>
+            <td>Targeted by failed SSH logins; <strong>no compromise</strong></td>
+          </tr>
+          <tr>
+            <td class="code">win-workstation-01</td>
+            <td class="code">192.168.56.30</td>
+            <td>Windows Endpoint</td>
+            <td>Checked for related activity; <strong>unaffected</strong></td>
+          </tr>
+          <tr>
+            <td class="code">wazuh-siem-01</td>
+            <td class="code">192.168.56.10</td>
+            <td>SIEM Manager &amp; Dashboard</td>
+            <td>Operational; ingested and alerted as expected</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Originating Source:</strong> <span class="code">kali-sim-01</span> (<span class="code">192.168.56.50</span>) — isolated lab test workstation.</p>
+
+      <h2>3. Incident Timeline (UTC)</h2>
+      <table class="data">
+        <thead>
+          <tr><th style="width:15%">Timestamp</th><th style="width:55%">Event Summary</th><th style="width:30%">Evidence / Rule</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="code">14:02:11</td><td>Prior network discovery probes logged against target host</td><td>Rule <span class="code">100101</span> (<span class="code">T1046</span>)</td></tr>
+          <tr><td class="code">14:05:04</td><td>Burst of failed SSH authentication attempts starts</td><td>Linux auth logs (<code>sshd</code>)</td></tr>
+          <tr><td class="code">14:05:49</td><td>Threshold exceeded (6+ failures in 60s); High alert raised</td><td>Rule <span class="code">100102</span> (<span class="code">T1110</span>)</td></tr>
+          <tr><td class="code">14:08:00</td><td>Tier-1 analyst opens triage via Bank SOC Overview dashboard</td><td>Dashboard alert queue</td></tr>
+          <tr><td class="code">14:12:30</td><td>Verified no successful login or elevation event occurred</td><td>Auth &amp; Rule <span class="code">100105</span> check</td></tr>
+          <tr><td class="code">14:16:15</td><td>Source IP blocked on host firewall and logged in ticket</td><td>Containment record</td></tr>
+          <tr><td class="code">14:25:00</td><td>No recurring alerts; services verified healthy; incident closed</td><td>Post-incident check</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <span>INC-2026-0042 · Bank SOC Lab (Mock Incident Report)</span>
+      <span>Page 1 of 2</span>
+    </footer>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page page-break">
+    <div>
+      <header>
+        <div>
+          <div class="eyebrow">Bank SOC Lab · Security Operations Centre</div>
+          <h1>Incident Response, Findings &amp; Remediation</h1>
+        </div>
+        <div style="text-align:right; font-size:10px; color:#475569;">
+          <div><strong>INC-2026-0042</strong></div>
+          <div>Classification: Internal / Portfolio</div>
+        </div>
+      </header>
+
+      <h2>4. How the Incident Was Detected</h2>
+      <ol>
+        <li><strong>Telemetry Ingestion:</strong> The Wazuh agent on <span class="code">linux-web-01</span> forwarded authentication and firewall logs over encrypted TLS to <span class="code">wazuh-siem-01</span>.</li>
+        <li><strong>SIEM Correlation:</strong> Rule <span class="code">100102</span> grouped repeated SSH authentication failures from <span class="code">192.168.56.50</span> within 60 seconds and generated a Level 10 alert mapped to <strong>Credential Access (<span class="code">T1110</span>)</strong>.</li>
+        <li><strong>Dashboard Triage:</strong> The <em>Bank SOC Overview</em> dashboard highlighted the anomaly in <strong>Failed Logins Over Time</strong> and ranked <span class="code">192.168.56.50</span> first in <strong>Top Source IPs</strong>.</li>
+        <li><strong>Cross-Host Scoping:</strong> Checks against Windows logon burst alerts (<span class="code">100104</span>) and privilege elevation alerts (<span class="code">100105</span>) confirmed no broader spread.</li>
+      </ol>
+
+      <h2>5. Containment, Eradication &amp; Recovery</h2>
+      <ul>
+        <li><strong>Containment:</strong> Blocked <span class="code">192.168.56.50</span> at the endpoint firewall to stop further authentication traffic.</li>
+        <li><strong>Integrity Review:</strong> Verified no unexpected user accounts, active SSH sessions, or unauthorized configuration changes existed on <span class="code">linux-web-01</span>.</li>
+        <li><strong>Recovery:</strong> Confirmed Nginx web service availability and continuous Wazuh agent heartbeats. Preserved SIEM alert logs for audit and reporting.</li>
+      </ul>
+
+      <h2>6. Root Cause &amp; Lessons Learned</h2>
+      <table class="meta-grid">
+        <tr>
+          <td class="meta-label">Root Cause</td>
+          <td>Password-based SSH authentication was reachable from an untrusted lab host without automated lockout or rate-limiting controls.</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Strengths</td>
+          <td>Sub-minute alert generation, accurate ATT&amp;CK tagging, and unified dashboard triage prevented prolonged exposure.</td>
+        </tr>
+        <tr>
+          <td class="meta-label">Control Gap</td>
+          <td>Blocking required manual analyst action because automated active response was not yet configured.</td>
+        </tr>
+      </table>
+
+      <h2>7. Remediation Recommendations</h2>
+      <table class="data">
+        <thead>
+          <tr><th style="width:12%">Priority</th><th style="width:54%">Recommended Action</th><th style="width:18%">Owner</th><th style="width:16%">Target SLA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>High</strong></td><td>Enforce key-based SSH login and disable password authentication for privileged accounts.</td><td>Systems Admin</td><td>7 days</td></tr>
+          <tr><td><strong>High</strong></td><td>Enable automated rate-limiting or active IP blocking after repeated failed logins.</td><td>SOC / Infra</td><td>14 days</td></tr>
+          <tr><td><strong>Medium</strong></td><td>Restrict SSH access exclusively to dedicated jump hosts or management VLANs.</td><td>Network Sec</td><td>30 days</td></tr>
+          <tr><td><strong>Medium</strong></td><td>Enforce MFA on administrative access and validate controls via periodic lab exercises.</td><td>IAM / Security</td><td>60 days</td></tr>
+          <tr><td><strong>Low</strong></td><td>Review rule thresholds monthly to maintain high signal-to-noise ratio as hosts scale.</td><td>SOC Team</td><td>Ongoing</td></tr>
+        </tbody>
+      </table>
+
+      <h2>8. Sign-Off &amp; Closure</h2>
+      <table class="data">
+        <thead>
+          <tr><th>Role</th><th>Name</th><th>Status</th><th>Date (UTC)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SOC Analyst (Author)</td><td>Bank SOC Lab Analyst</td><td>Submitted</td><td>2026-12-28</td></tr>
+          <tr><td>SOC Lead / Reviewer</td><td><em>Placeholder — Mock Report</em></td><td>Approved for Closure</td><td>2026-12-28</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <span>INC-2026-0042 · Bank SOC Lab (Mock Incident Report)</span>
+      <span>Page 2 of 2</span>
+    </footer>
+  </section>
+</body>
+</html>

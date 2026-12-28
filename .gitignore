@@ -1,0 +1,26 @@
+# Local environment & credentials
+*.key
+*.pem
+*.crt
+*.env
+.env.*
+credentials/
+secrets/
+
+# Virtual machine artifacts
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.iso
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Temporary exports
+*.tmp
+*.log

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank SOC Lab — Detection Table (1 Page)</title>
+  <style>
+    @page { size: A4 landscape; margin: 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 20px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .page {
+      width: 269mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 18mm 16mm;
+      border-top: 6px solid #0f2942;
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.08);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .brand { font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; color: #0f2942; font-weight: 700; }
+    h1 { font-size: 20px; color: #0f2942; margin-top: 3px; }
+    .meta { text-align: right; font-size: 11px; color: #475569; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th {
+      background: #0f2942;
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .code { font-family: "SFMono-Regular", Consolas, monospace; font-weight: 700; color: #0f2942; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .sev-med { background: #fef3c7; color: #92400e; }
+    .sev-high { background: #fee2e2; color: #991b1b; }
+    .sev-crit { background: #7f1d1d; color: #ffffff; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .card {
+      background: #f8fafc;
+      border-left: 4px solid #0f2942;
+      padding: 10px 12px;
+    }
+    .card h3 { font-size: 12px; color: #0f2942; margin-bottom: 4px; }
+    .card p { font-size: 11px; color: #475569; }
+    footer {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #64748b;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { box-shadow: none; width: auto; padding: 0; border-top: 5px solid #0f2942; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="brand">Bank SOC Lab — Detection Engineering</div>
+        <h1>SIEM Detection Rules &amp; MITRE ATT&amp;CK Mapping</h1>
+      </div>
+      <div class="meta">
+        <div><strong>Platform:</strong> Wazuh Manager</div>
+        <div><strong>Rule File:</strong> local_rules.xml</div>
+        <div><strong>Classification:</strong> Internal / Lab Portfolio</div>
+      </div>
+    </header>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:7%">Rule ID</th>
+          <th style="width:16%">Alert Name</th>
+          <th style="width:14%">Log Source</th>
+          <th style="width:19%">Trigger Logic</th>
+          <th style="width:10%">Severity</th>
+          <th style="width:12%">MITRE Tactic</th>
+          <th style="width:8%">Technique</th>
+          <th style="width:14%">Initial Triage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="code">100101</td>
+          <td><strong>Network Port Scan / Service Discovery</strong></td>
+          <td>Linux firewall &amp; connection logs</td>
+          <td>10+ blocked or repeated attempts from one source IP in 30s</td>
+          <td><span class="badge sev-med">Lvl 8 · Med</span></td>
+          <td>Discovery</td>
+          <td class="code">T1046</td>
+          <td>Verify scanner authorization; monitor for follow-on activity</td>
+        </tr>
+        <tr>
+          <td class="code">100102</td>
+          <td><strong>SSH Brute Force Attempt</strong></td>
+          <td>Linux auth logs (<code>sshd</code>)</td>
+          <td>6+ failed SSH logins from one source IP in 60s</td>
+          <td><span class="badge sev-high">Lvl 10 · High</span></td>
+          <td>Credential Access</td>
+          <td class="code">T1110</td>
+          <td>Check for successful login; block source IP if unauthorized</td>
+        </tr>
+        <tr>
+          <td class="code">100103</td>
+          <td><strong>Failed-Login Storm</strong></td>
+          <td>Linux auth &amp; web server logs</td>
+          <td>15+ failed auth or web denied events from one IP in 60s</td>
+          <td><span class="badge sev-high">Lvl 11 · High</span></td>
+          <td>Credential Access</td>
+          <td class="code">T1110</td>
+          <td>Apply rate-limiting or block IP; confirm account integrity</td>
+        </tr>
+        <tr>
+          <td class="code">100104</td>
+          <td><strong>Windows Failed Logon Burst</strong></td>
+          <td>Windows Security event channel</td>
+          <td>8+ failed Windows logons from one source IP in 60s</td>
+          <td><span class="badge sev-high">Lvl 10 · High</span></td>
+          <td>Credential Access</td>
+          <td class="code">T1110</td>
+          <td>Inspect target account status; isolate host if confirmed malicious</td>
+        </tr>
+        <tr>
+          <td class="code">100105</td>
+          <td><strong>Privileged Account Elevation</strong></td>
+          <td>Linux &amp; Windows auth elevation logs</td>
+          <td>Privileged elevation or admin role assignment event</td>
+          <td><span class="badge sev-crit">Lvl 12 · Crit</span></td>
+          <td>Privilege Escalation</td>
+          <td class="code">T1548</td>
+          <td>Validate against approved change ticket; escalate immediately</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-grid">
+      <div class="card">
+        <h3>Discovery (1 Rule · T1046)</h3>
+        <p>Detects early network reconnaissance targeting lab services prior to unauthorized access attempts.</p>
+      </div>
+      <div class="card">
+        <h3>Credential Access (3 Rules · T1110)</h3>
+        <p>Covers repeated password-guessing patterns across SSH, web authentication, and Windows endpoints.</p>
+      </div>
+      <div class="card">
+        <h3>Privilege Escalation (1 Rule · T1548)</h3>
+        <p>Flags unexpected elevation to administrative privileges for rapid change verification and containment.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Bank SOC Lab · Portfolio Reference Document</span>
+      <span>MITRE ATT&amp;CK mappings reflect high-level parent techniques · Page 1 of 1</span>
+    </footer>
+  </div>
+</body>
+</html>
